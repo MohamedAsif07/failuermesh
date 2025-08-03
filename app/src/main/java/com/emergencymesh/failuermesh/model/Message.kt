@@ -3,6 +3,7 @@ package com.emergencymesh.failuermesh.model
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import java.util.UUID
+import com.emergencymesh.failuermesh.model.LocationData
 
 @Entity(tableName = "messages")
 data class Message(
@@ -12,7 +13,7 @@ data class Message(
     val senderId: String,
     val senderName: String,
     val timestamp: Long = System.currentTimeMillis(),
-    val messageType: MessageType = MessageType.CHAT,
+    val messageType: Int = 0, // Using Int for Room compatibility, 0 = CHAT
     val hopCount: Int = 0,
     val ttl: Int = 5, // Time to live for routing
     val isLocal: Boolean = false,
@@ -20,16 +21,5 @@ data class Message(
     val location: LocationData? = null
 )
 
-enum class MessageType {
-    CHAT,
-    SOS,
-    NETWORK_CONTROL,
-    KEEP_ALIVE
-}
-
-data class LocationData(
-    val latitude: Double,
-    val longitude: Double,
-    val accuracy: Float,
-    val timestamp: Long = System.currentTimeMillis()
-) 
+// Use the BitChat MessageType enum from BitchatPacket.kt
+// This enum is now defined in BitchatPacket.kt with all the emergency types 

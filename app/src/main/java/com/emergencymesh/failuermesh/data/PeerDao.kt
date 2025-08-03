@@ -13,6 +13,9 @@ interface PeerDao {
     @Query("SELECT * FROM peers WHERE connectionState = 'CONNECTED' ORDER BY lastSeen DESC")
     fun getConnectedPeers(): LiveData<List<Peer>>
 
+    @Query("SELECT * FROM peers WHERE connectionState = 'DISCONNECTED' ORDER BY lastSeen DESC")
+    suspend fun getDisconnectedPeers(): List<Peer>
+
     @Query("SELECT * FROM peers WHERE bluetoothAddress = :address")
     suspend fun getPeerByAddress(address: String): Peer?
 

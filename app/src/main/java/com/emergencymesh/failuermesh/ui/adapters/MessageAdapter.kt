@@ -1,12 +1,12 @@
 package com.emergencymesh.failuermesh.ui.adapters
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.emergencymesh.failuermesh.databinding.ItemMessageBinding
-import com.emergencymesh.failuermesh.databinding.ItemSosMessageBinding
+import com.emergencymesh.failuermesh.R
 import com.emergencymesh.failuermesh.model.Message
 import com.emergencymesh.failuermesh.model.MessageType
 import java.text.SimpleDateFormat
@@ -21,7 +21,7 @@ class MessageAdapter : ListAdapter<Message, RecyclerView.ViewHolder>(MessageDiff
 
     override fun getItemViewType(position: Int): Int {
         return when (getItem(position).messageType) {
-            MessageType.SOS -> VIEW_TYPE_SOS
+            MessageType.SOS.value.toInt() -> VIEW_TYPE_SOS
             else -> VIEW_TYPE_MESSAGE
         }
     }
@@ -29,16 +29,14 @@ class MessageAdapter : ListAdapter<Message, RecyclerView.ViewHolder>(MessageDiff
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         return when (viewType) {
             VIEW_TYPE_SOS -> {
-                val binding = ItemSosMessageBinding.inflate(
-                    LayoutInflater.from(parent.context), parent, false
-                )
-                SOSMessageViewHolder(binding)
+                val view = LayoutInflater.from(parent.context)
+                    .inflate(R.layout.item_message, parent, false)
+                SOSMessageViewHolder(view)
             }
             else -> {
-                val binding = ItemMessageBinding.inflate(
-                    LayoutInflater.from(parent.context), parent, false
-                )
-                MessageViewHolder(binding)
+                val view = LayoutInflater.from(parent.context)
+                    .inflate(R.layout.item_message, parent, false)
+                MessageViewHolder(view)
             }
         }
     }
@@ -51,40 +49,57 @@ class MessageAdapter : ListAdapter<Message, RecyclerView.ViewHolder>(MessageDiff
         }
     }
 
-    inner class MessageViewHolder(
-        private val binding: ItemMessageBinding
-    ) : RecyclerView.ViewHolder(binding.root) {
+    inner class MessageViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
         fun bind(message: Message) {
-            binding.textViewSender.text = message.senderName
-            binding.textViewContent.text = message.content
-            binding.textViewTime.text = formatTime(message.timestamp)
+            val localMessageLayout = itemView.findViewById<View>(R.id.localMessageLayout)
+            val remoteMessageLayout = itemView.findViewById<View>(R.id.remoteMessageLayout)
+            val sosMessageLayout = itemView.findViewById<View>(R.id.sosMessageLayout)
+            
+            // Hide all layouts first
+            localMessageLayout.visibility = View.GONE
+            remoteMessageLayout.visibility = View.GONE
+            sosMessageLayout.visibility = View.GONE
             
             if (message.isLocal) {
-                binding.textViewSender.text = "You"
-                binding.cardViewMessage.setCardBackgroundColor(
-                    android.graphics.Color.parseColor("#E3F2FD")
-                )
+                // Show local message (right aligned)
+                localMessageLayout.visibility = View.VISIBLE
+                val localMessageText = itemView.findViewById<android.widget.TextView>(R.id.localMessageText)
+                val localMessageTime = itemView.findViewById<android.widget.TextView>(R.id.localMessageTime)
+                
+                localMessageText.text = message.content
+                localMessageTime.text = formatTime(message.timestamp)
             } else {
-                binding.cardViewMessage.setCardBackgroundColor(
-                    android.graphics.Color.parseColor("#F5F5F5")
-                )
+                // Show remote message (left aligned)
+                remoteMessageLayout.visibility = View.VISIBLE
+                val remoteSenderName = itemView.findViewById<android.widget.TextView>(R.id.remoteSenderName)
+                val remoteMessageText = itemView.findViewById<android.widget.TextView>(R.id.remoteMessageText)
+                val remoteMessageTime = itemView.findViewById<android.widget.TextView>(R.id.remoteMessageTime)
+                
+                remoteSenderName.text = message.senderName
+                remoteMessageText.text = message.content
+                remoteMessageTime.text = formatTime(message.timestamp)
             }
         }
     }
 
-    inner class SOSMessageViewHolder(
-        private val binding: ItemSosMessageBinding
-    ) : RecyclerView.ViewHolder(binding.root) {
+    inner class SOSMessageViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
         fun bind(message: Message) {
-            binding.textViewSosSender.text = message.senderName
-            binding.textViewSosContent.text = message.content
-            binding.textViewSosTime.text = formatTime(message.timestamp)
+            val localMessageLayout = itemView.findViewById<View>(R.id.localMessageLayout)
+            val remoteMessageLayout = itemView.findViewById<View>(R.id.remoteMessageLayout)
+            val sosMessageLayout = itemView.findViewById<View>(R.id.sosMessageLayout)
             
-            if (message.isLocal) {
-                binding.textViewSosSender.text = "You"
-            }
+            // Hide all layouts first
+            localMessageLayout.visibility = View.GONE
+            remoteMessageLayout.visibility = View.GONE
+            sosMessageLayout.visibility = View.VISIBLE
+            
+            val sosMessageText = itemView.findViewById<android.widget.TextView>(R.id.sosMessageText)
+            val sosMessageContent = itemView.findViewById<android.widget.TextView>(R.id.sosMessageContent)
+            
+            sosMessageText.text = "🚨 SOS EMERGENCY 🚨"
+            sosMessageContent.text = message.content
         }
     }
 

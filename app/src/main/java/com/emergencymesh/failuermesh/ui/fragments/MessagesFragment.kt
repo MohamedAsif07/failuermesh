@@ -35,7 +35,7 @@ class MessagesFragment : Fragment() {
         viewModel = ViewModelProvider(requireActivity())[MainViewModel::class.java]
         setupRecyclerView()
         setupMessageInput()
-        setupSOSButton()
+        setupActionButtons()
         observeMessages()
     }
 
@@ -52,34 +52,39 @@ class MessagesFragment : Fragment() {
 
     private fun setupMessageInput() {
         binding.buttonSend.setOnClickListener {
-            val message = binding.editTextMessage.text.toString().trim()
+            val message = binding.editTextMessage.text?.toString()?.trim() ?: ""
             if (message.isNotEmpty()) {
                 viewModel.sendMessage(message)
-                binding.editTextMessage.text.clear()
+                binding.editTextMessage.text?.clear()
             }
-        }
-
-        binding.buttonSOS.setOnClickListener {
-            viewModel.sendSOSMessage()
-        }
-
-        // Add test button for mesh networking demo
-        binding.buttonTestMesh.setOnClickListener {
-            viewModel.sendMessage("🧪 Test message via mesh network - no internet required!", MessageType.CHAT)
         }
     }
 
-    private fun setupSOSButton() {
-        binding.buttonSOS.setOnClickListener {
-            viewModel.sendSOSMessage()
-            Toast.makeText(context, "SOS message sent!", Toast.LENGTH_SHORT).show()
+    private fun setupActionButtons() {
+        // Clear messages button
+        binding.buttonClearMessages.setOnClickListener {
+            viewModel.clearAllMessages()
+            Toast.makeText(context, "All messages cleared!", Toast.LENGTH_SHORT).show()
+        }
+        
+        // Test message button
+        binding.buttonTestMessage.setOnClickListener {
+            viewModel.sendTestMessage()
+            Toast.makeText(context, "Test message sent!", Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun observeMessages() {
         viewModel.messages.observe(viewLifecycleOwner) { messages ->
             messageAdapter.submitList(messages)
-            if (messages.isNotEmpty()) {
+            
+            // Show/hide empty state
+            if (messages.isEmpty()) {
+                binding.emptyStateLayout.visibility = View.VISIBLE
+                binding.recyclerViewMessages.visibility = View.GONE
+            } else {
+                binding.emptyStateLayout.visibility = View.GONE
+                binding.recyclerViewMessages.visibility = View.VISIBLE
                 binding.recyclerViewMessages.smoothScrollToPosition(messages.size - 1)
             }
         }

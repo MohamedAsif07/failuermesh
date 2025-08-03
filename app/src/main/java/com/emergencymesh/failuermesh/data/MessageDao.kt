@@ -10,6 +10,9 @@ interface MessageDao {
     @Query("SELECT * FROM messages ORDER BY timestamp DESC")
     fun getAllMessages(): LiveData<List<Message>>
 
+    @Query("SELECT * FROM messages ORDER BY timestamp DESC")
+    suspend fun getAllMessagesSync(): List<Message>
+
     @Query("SELECT * FROM messages WHERE messageType = :messageType ORDER BY timestamp DESC")
     fun getMessagesByType(messageType: MessageType): LiveData<List<Message>>
 
@@ -39,4 +42,7 @@ interface MessageDao {
 
     @Query("SELECT COUNT(*) FROM messages WHERE messageType = 'SOS' AND timestamp > :since")
     suspend fun getSOSMessageCount(since: Long): Int
+
+    @Query("DELETE FROM messages")
+    suspend fun deleteAllMessages()
 } 

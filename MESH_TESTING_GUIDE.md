@@ -92,6 +92,26 @@ When you open the app, grant these permissions:
    Look for "Discovered device" and "Connected to GATT server"
    ```
 
+### **If Devices Connect But Messages Don't Work:**
+
+1. **Check Service Discovery:**
+   ```
+   adb logcat | grep "Found mesh service"
+   Should show "Found mesh service for: [device address]"
+   ```
+
+2. **Check Message Characteristics:**
+   ```
+   adb logcat | grep "Found message characteristic"
+   Should show "Found message characteristic for: [device address]"
+   ```
+
+3. **Check Message Sending:**
+   ```
+   adb logcat | grep "Sent packet"
+   Should show "Sent packet to [device address]"
+   ```
+
 ### **Common Issues:**
 
 1. **"Permission denied" errors:**
@@ -105,6 +125,11 @@ When you open the app, grant these permissions:
    - Wait longer (up to 30 seconds)
    - Move devices closer together
    - Restart the app
+
+4. **"Service not found" errors:**
+   - This indicates the custom BLE service isn't being discovered
+   - Check if both devices have the same app version
+   - Restart both devices and try again
 
 ## 📊 **Expected Behavior**
 
@@ -134,5 +159,18 @@ For testing with 3+ devices:
 2. Open app on all devices
 3. Send messages from any device
 4. Messages should reach all devices in the mesh network
+
+## 🔧 **Latest Fixes Applied**
+
+### **Fixed Issues:**
+1. **Service Unbinding Crash**: Fixed improper service connection handling
+2. **Better Logging**: Added detailed logs for service discovery and message handling
+3. **Error Handling**: Added try-catch blocks for service operations
+
+### **Current Status:**
+- ✅ **Discovery**: Working (devices find each other)
+- ✅ **Connection**: Working (GATT connections established)
+- ⚠️ **Message Service**: Needs testing (may need service UUID fix)
+- ✅ **App Stability**: Fixed crash on app close
 
 The mesh network will automatically route messages through intermediate devices to reach all connected peers! 

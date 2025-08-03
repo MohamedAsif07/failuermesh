@@ -1,51 +1,213 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/cardViewMessage"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="4dp"
-    app:cardCornerRadius="8dp"
-    app:cardElevation="2dp">
+    android:orientation="vertical"
+    android:padding="8dp">
 
+    <!-- Local Message (Right Aligned) -->
     <LinearLayout
+        android:id="@+id/localMessageLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="12dp">
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:visibility="gone">
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:gravity="end"
+            android:layout_marginStart="64dp">
 
-            <TextView
-                android:id="@+id/textViewSender"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Sender"
-                android:textStyle="bold"
-                android:textSize="14sp" />
-
-            <TextView
-                android:id="@+id/textViewTime"
+            <!-- Message Bubble -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="12:34"
-                android:textSize="12sp"
-                android:textColor="@android:color/darker_gray" />
+                app:cardCornerRadius="20dp"
+                app:cardBackgroundColor="@color/md3_primary"
+                app:cardElevation="4dp"
+                android:layout_marginBottom="4dp">
+
+                <TextView
+                    android:id="@+id/localMessageText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="This is a local message"
+                    android:textColor="@color/md3_on_primary"
+                    android:textSize="16sp"
+                    android:padding="16dp"
+                    android:maxWidth="280dp"
+                    tools:text="This is a local message" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Message Info -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="end"
+                android:layout_marginEnd="8dp">
+
+                <TextView
+                    android:id="@+id/localMessageTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="12:34 PM"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginEnd="8dp" />
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_check"
+                    android:contentDescription="Message sent"
+                    android:alpha="0.7" />
+
+            </LinearLayout>
 
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/textViewContent"
-            android:layout_width="match_parent"
+    </LinearLayout>
+
+    <!-- Remote Message (Left Aligned) -->
+    <LinearLayout
+        android:id="@+id/remoteMessageLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="start"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Message content goes here..."
-            android:textSize="16sp"
-            android:layout_marginTop="4dp" />
+            android:orientation="vertical"
+            android:gravity="start"
+            android:layout_marginEnd="64dp">
+
+            <!-- Sender Name -->
+            <TextView
+                android:id="@+id/remoteSenderName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="John Doe"
+                android:textSize="14sp"
+                android:textColor="@color/md3_primary"
+                android:textStyle="bold"
+                android:layout_marginStart="16dp"
+                android:layout_marginBottom="4dp"
+                tools:text="John Doe" />
+
+            <!-- Message Bubble -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="20dp"
+                app:cardBackgroundColor="@color/card_background"
+                app:cardElevation="4dp"
+                app:strokeColor="@color/card_stroke"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="4dp">
+
+                <TextView
+                    android:id="@+id/remoteMessageText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="This is a remote message"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:padding="16dp"
+                    android:maxWidth="280dp"
+                    tools:text="This is a remote message" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Message Info -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="start"
+                android:layout_marginStart="16dp">
+
+                <TextView
+                    android:id="@+id/remoteMessageTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="12:34 PM"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary" />
+
+            </LinearLayout>
+
+        </LinearLayout>
 
     </LinearLayout>
 
-</com.google.android.material.card.MaterialCardView> 
+    <!-- SOS Message (Centered) -->
+    <LinearLayout
+        android:id="@+id/sosMessageLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        android:layout_margin="16dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="@color/sos_red"
+            app:cardElevation="8dp"
+            android:layout_margin="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_sos"
+                    android:contentDescription="SOS"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/sosMessageText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🚨 SOS EMERGENCY 🚨"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    tools:text="🚨 SOS EMERGENCY 🚨" />
+
+                <TextView
+                    android:id="@+id/sosMessageContent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Emergency message content"
+                    android:textColor="@android:color/white"
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:layout_marginTop="8dp"
+                    tools:text="Emergency message content" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</LinearLayout> 

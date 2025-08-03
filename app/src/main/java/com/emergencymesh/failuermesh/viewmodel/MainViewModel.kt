@@ -34,6 +34,14 @@ class MainViewModel : ViewModel() {
         loadMessages()
         loadPeers()
         observeConnectedPeers()
+        
+        // Periodically refresh messages
+        viewModelScope.launch {
+            while (true) {
+                kotlinx.coroutines.delay(5000) // Every 5 seconds
+                loadMessages()
+            }
+        }
     }
 
     fun setMeshService(service: BluetoothMeshService?) {
@@ -51,10 +59,9 @@ class MainViewModel : ViewModel() {
     }
 
     private fun loadMessages() {
-        viewModelScope.launch(Dispatchers.Main) {
-            database.messageDao().getAllMessages().observeForever { messages ->
-                _messages.value = messages
-            }
+        viewModelScope.launch(Dispatchers.IO) {
+            val messages = database.messageDao().getAllMessagesSync()
+            _messages.postValue(messages)
         }
     }
 
@@ -104,7 +111,33 @@ class MainViewModel : ViewModel() {
     }
 
     fun getConnectedPeers(): LiveData<List<Peer>> {
-        return database.peerDao().getConnectedPeers()
+        // Return discovered devices from the service instead of database
+        val discoveredPeers = meshService?.getDiscoveredDevices() ?: emptyList()
+        _peers.postValue(discoveredPeers)
+        return _peers
+    }
+
+    fun clearAllMessages() {
+        viewModelScope.launch(Dispatchers.IO) {
+            database.messageDao().deleteAllMessages()
+        }
+    }
+
+    fun sendTestMessage() {
+        sendMessage("🧪 Test message via mesh network - no internet required!", MessageType.CHAT)
+    }
+    
+    fun sendTestDatabaseMessage() {
+        viewModelScope.launch(Dispatchers.IO) {
+            val testMessage = Message(
+                content = "🧪 Manual test message - Database is working! Time: ${System.currentTimeMillis()}",
+                senderId = "MANUAL-TEST",
+                senderName = "Manual Test",
+                messageType = MessageType.CHAT.value.toInt(),
+                isLocal = false
+            )
+            database.messageDao().insertMessage(testMessage)
+        }
     }
 
     override fun onCleared() {

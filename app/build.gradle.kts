@@ -70,8 +70,18 @@ dependencies {
     implementation("androidx.navigation:navigation-fragment-ktx:2.7.6")
     implementation("androidx.navigation:navigation-ui-ktx:2.7.6")
     
-    // Security
+    // Security & Encryption (BitChat-style)
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
+    implementation("org.bouncycastle:bcprov-jdk15on:1.70")
+    implementation("org.bouncycastle:bcpkix-jdk15on:1.70")
+    implementation("net.java.dev.jna:jna:5.13.0")
+    
+    // Bluetooth & Networking (BitChat-style)
+    implementation("no.nordicsemi.android:ble:2.7.2")  // Professional BLE library
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+    
+    // Location Services (for emergency features)
+    implementation("com.google.android.gms:play-services-location:21.0.1")
     
     // JSON
     implementation("com.google.code.gson:gson:2.10.1")
